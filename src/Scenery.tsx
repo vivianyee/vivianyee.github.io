@@ -149,6 +149,7 @@ export function Garden() {
       <path d="M102 76h2v11h-2zM108 67h2v8h-2zM104 92h2v5h-2z" fill="#d28b94" />
       {blossomTiles}
       <Cat />
+      <text x="91.5" y="122.5" textAnchor="middle" fontSize="4.2" className="font-pixel [@media(hover:none)]:hidden" fill="#693352" opacity=".85">A / D  or  ← →  to walk the cat</text>
       {petalSpots.map(([x, y], i) => <g key={i} className="motion-safe:animate-[petal-drift_5s_ease-in-out_infinite]" style={{ animationDelay: `${i * -.64}s` }}><path d={`M${x} ${y}h3v1h-1v1h-2v-1h-1v-1z`} fill={i % 3 === 0 ? '#a94373' : '#e47ea9'} /><path d={`M${x} ${y}h2v1h-2z`} fill="#ffd2e1" /></g>)}
     </svg>
   </div>

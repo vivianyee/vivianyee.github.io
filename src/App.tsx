@@ -61,10 +61,16 @@ export default function App() {
         event.preventDefault()
         navigate('home')
       }
+      if (view !== 'home' || !['ArrowUp', 'ArrowDown'].includes(event.key)) return
+      event.preventDefault()
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      const index = menuItems.current.indexOf(document.activeElement as HTMLButtonElement)
+      const next = index < 0 ? selected : (index + step + tabs.length) % tabs.length
+      menuItems.current[next]?.focus()
     }
     window.addEventListener('keydown', handleKeys)
     return () => window.removeEventListener('keydown', handleKeys)
-  }, [navigate, view])
+  }, [navigate, selected, view])
 
   const active = tabs.find(tab => tab.id === view)
   const quest = quests[page] ?? quests[0]
@@ -94,6 +100,7 @@ export default function App() {
               <Icon name={selected === index ? 'arrow' : tab.icon} size={15} /><span className="font-pixel text-xl leading-none font-bold md:text-2xl">{tab.action}</span><span className="text-right text-sm max-[355px]:hidden">{tab.hint}</span>
             </button>)}
           </nav>
+          <p className="mt-3 hidden items-center gap-2 font-pixel text-sm text-[#693352] md:flex [@media(max-height:520px)]:hidden"><span className="border border-[#be80a2] bg-[#fff1f6] px-1.5">↑ ↓</span> Move <span className="ml-2 border border-[#be80a2] bg-[#fff1f6] px-1.5">Enter</span> Select</p>
         </section> : <section aria-labelledby="screen-title" className="border-2 border-[#8f4b75] bg-[#fff5f8] p-3 shadow-[4px_4px_0_#b36b94] sm:p-5 [@media(max-height:520px)]:p-2">
           <div className="flex flex-wrap items-center justify-between gap-1 border-b border-[#e7b7ce] pb-2">
             <button onClick={() => navigate('home')} className={`${keyClass} gap-1.5 !flex`}>← Main Menu</button>
