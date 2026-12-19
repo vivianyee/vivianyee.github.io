@@ -61,11 +61,12 @@ export const quests: readonly Quest[] = [
     icon: 'cube',
     colors: 'bg-[#f0e3f7] text-[#79508f] border-[#e4cde9]',
     details: [
-      'Built a React and TypeScript paywall for automatic subtitles that earned $60,000 in its first quarter.',
-      'Stopped churned users from selling their courses, raising paid-plan reactivations by 12%.',
-      'Helped rebuild pricing and packaging, and moved legacy code into an Angular and React micro-frontend.',
+      'Shipped monetization initiatives with cross-functional teams in the Growth Revenue pod, growing revenue and customer acquisition.',
+      'Built a React and TypeScript paywall for automatic video subtitles that earned $60,000 in its first quarter.',
+      'Built a feature that stops churned users from selling their courses, raising paid-plan reactivations by 12%.',
+      'Helped revamp pricing and packaging across teams, clearing tech debt so future plan models can scale.',
     ],
-    skills: ['React', 'TypeScript', 'Angular'],
+    skills: ['React', 'TypeScript'],
   },
   {
     role: 'Software Engineer',
@@ -75,11 +76,11 @@ export const quests: readonly Quest[] = [
     icon: 'code',
     colors: 'bg-[#f7e9dc] text-[#875239] border-[#ecd5c2]',
     details: [
-      'Built three Angular web components for the partner portal homepage.',
-      'Added Jasmine and Cypress tests and ran Angular builds through CircleCI.',
-      'Helped grow the RocketProTPO WordPress site by 68,000 monthly visitors.',
+      'Built three Angular web components in TypeScript that show loans, account executives and announcements on the partner portal homepage.',
+      'Brought Angular builds into a CircleCI pipeline, automating testing and deployment for faster, more reliable releases.',
+      'Helped build and maintain the RocketProTPO WordPress site, growing its monthly traffic by 68,000 visitors.',
     ],
-    skills: ['Angular', 'TypeScript', 'Cypress', 'CircleCI', 'WordPress'],
+    skills: ['Angular', 'TypeScript', 'CircleCI', 'WordPress'],
   },
 ]
 
