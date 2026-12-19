@@ -97,7 +97,7 @@ export default function App() {
         </section> : <section aria-labelledby="screen-title" className="border-2 border-[#8f4b75] bg-[#fff5f8] p-3 shadow-[4px_4px_0_#b36b94] sm:p-5 [@media(max-height:520px)]:p-2">
           <div className="flex flex-wrap items-center justify-between gap-1 border-b border-[#e7b7ce] pb-2">
             <button onClick={() => navigate('home')} className={`${keyClass} gap-1.5 !flex`}>← Main Menu</button>
-            <span className="font-pixel text-sm text-[#7e2c57]">{view === 'quests' ? 'MAIN STORY' : view === 'projects' ? 'OPTIONAL ADVENTURES' : 'PLAYER PROFILE'}</span>
+            <span className="font-pixel text-sm text-[#7e2c57]">{view === 'quests' ? 'MAIN STORY' : view === 'projects' ? 'ADVENTURES' : 'PLAYER PROFILE'}</span>
           </div>
           <h1 ref={panelHeading} id="screen-title" tabIndex={-1} className="mt-2 font-pixel text-4xl leading-none font-bold focus-visible:outline-2 focus-visible:outline-berry sm:text-5xl">{active?.label}</h1>
           <div aria-live="polite" className="mt-3 border border-[#e7b7ce] bg-[#fffcfa] p-3 sm:p-4">
