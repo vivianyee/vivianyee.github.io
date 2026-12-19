@@ -23,8 +23,12 @@ const blossomTiles = Array.from({ length: 64 }, (_, y) => Array.from({ length: 1
 
 const petalSpots = [[26, 43], [43, 63], [52, 76], [74, 66], [77, 88], [130, 69], [151, 66], [160, 81], [170, 53], [30, 83], [102, 68], [146, 90], [17, 62], [164, 33], [71, 99]]
 
-// A small cream cat sitting under the tree, drawn one pixel per character.
-const catPixels = [
+// A small cream cat under the tree, drawn one pixel per character.
+// It sits facing the viewer when idle (blinking, flicking its tail) and
+// turns side-on with a four-frame walk cycle while it moves.
+const catColors: Record<string, string> = { o: '#5a2c48', w: '#fff4ea', s: '#f6d2dc', p: '#f39ab8', n: '#d9578a', e: '#3b1f33' }
+
+const sitting = [
   '.o.....o.....',
   '.oo...oo.....',
   '.opooopo.....',
@@ -40,30 +44,83 @@ const catPixels = [
   'owwowwowwoo..',
   '.oo.ooo.oo...',
 ]
-const catColors: Record<string, string> = { o: '#5a2c48', w: '#fff4ea', s: '#f6d2dc', p: '#f39ab8', n: '#d9578a', e: '#3b1f33' }
+const blinking = sitting.map((row, y) => y === 4 ? row.replace(/e/g, 'o') : row)
+// Tail tip flicks out to the side.
+const flicking = sitting.map((row, y) => [
+  null, null, null, null, null, null, null,
+  '.oowwwoo.....',
+  '.owwwwwo...oo',
+  'owwwwwwwo.owo',
+  'owswwwswo.owo',
+  'owswwwswwwwo.',
+  null, null,
+][y] ?? row)
 
-const catRects = catPixels.flatMap((row, dy) => [...row].map((c, dx) => c === '.' ? null : <rect key={`${dx}:${dy}`} x={dx} y={dy} width="1" height="1" fill={catColors[c]} />))
-const catWidth = catPixels[0].length
-const catY = 90
+// Side view facing right. Rows 0-7 are head, body and tail; the legs are added per frame.
+const walkBody = [
+  [
+    '.o.......o...o..',
+    'ow......opo.opo.',
+    'ow......owwwwwo.',
+    '.ow.....owwwewwo',
+    '.owooooowwwwwpno',
+    '..owwwwwwwwwwwo.',
+    '..owswwwwwswwo..',
+    '..owwwwwwwwwwo..',
+  ],
+  [
+    '.........o...o..',
+    'oo......opo.opo.',
+    'ow......owwwwwo.',
+    'ow......owwwewwo',
+    '.oooooooowwwwpno',
+    '..owwwwwwwwwwwo.',
+    '..owswwwwwswwo..',
+    '..owwwwwwwwwwo..',
+  ],
+]
+// Leg x positions (back pair, front pair) for each step of the cycle.
+const strides = [[3, 6, 9, 12], [2, 5, 10, 13], [3, 6, 9, 12], [4, 7, 8, 11]]
+function legRows(xs: number[]) {
+  const top = [...'................'], foot = [...'................']
+  for (const x of xs) {
+    top[x] = 'o'; top[x + 1] = 'w'
+    foot[x] = 'o'; foot[x + 1] = 'o'
+  }
+  return [top.join(''), foot.join('')]
+}
+const walking = strides.map((xs, i) => [...walkBody[i % 2], ...legRows(xs)])
+
+const toRects = (pixels: string[]) => pixels.flatMap((row, dy) => [...row].map((c, dx) => c === '.' ? null : <rect key={`${dx}:${dy}`} x={dx} y={dy} width="1" height="1" fill={catColors[c]} />))
+const sprites = {
+  sit: toRects(sitting),
+  blink: toRects(blinking),
+  flick: toRects(flicking),
+  walk: walking.map(toRects),
+}
+
+const ground = 104 // y just below the cat's paws
 const catMinX = 28
 const catMaxX = 143
 const catSpeed = 30 // scene pixels per second
+const strideLength = 2.5 // pixels travelled per walk frame
 
 function keyDirection(event: KeyboardEvent) {
-  const key = event.key.toLowerCase()
-  if (key === 'arrowleft' || key === 'a') return -1
-  if (key === 'arrowright' || key === 'd') return 1
+  if (event.key === 'ArrowLeft') return -1
+  if (event.key === 'ArrowRight') return 1
   return 0
 }
 
-// Hold A/D or the left/right arrow keys to walk the cat along the meadow.
+type CatState = { x: number; facing: number; walking: boolean; frame: number; idle: 'sit' | 'blink' | 'flick' }
+
+// Hold the left/right arrow keys to walk the cat along the meadow.
 function Cat() {
-  const [cat, setCat] = useState({ x: 55, facing: 1, hop: 0 })
+  const [cat, setCat] = useState<CatState>({ x: 55, facing: 1, walking: false, frame: 0, idle: 'sit' })
 
   useEffect(() => {
     const held = new Set<number>()
     let x = 55
-    let walked = 0
+    let travelled = 0
     let frame = 0
     let last = 0
 
@@ -72,9 +129,12 @@ function Cat() {
       last = time
       const dir = (held.has(1) ? 1 : 0) - (held.has(-1) ? 1 : 0)
       if (dir) {
-        x = Math.min(catMaxX, Math.max(catMinX, x + dir * catSpeed * dt))
-        walked += dt
-        setCat({ x: Math.round(x), facing: dir, hop: Math.floor(walked * 8) % 2 })
+        const next = Math.min(catMaxX, Math.max(catMinX, x + dir * catSpeed * dt))
+        travelled += Math.abs(next - x)
+        x = next
+        setCat(c => ({ ...c, x: Math.round(x), facing: dir, walking: true, frame: Math.floor(travelled / strideLength) % walking.length }))
+      } else {
+        setCat(c => c.walking ? { ...c, walking: false } : c)
       }
       frame = held.size ? requestAnimationFrame(tick) : 0
     }
@@ -94,26 +154,45 @@ function Cat() {
       const dir = keyDirection(event)
       if (!dir) return
       held.delete(dir)
-      if (!held.size) setCat(c => ({ ...c, hop: 0 }))
+      if (!held.size) setCat(c => ({ ...c, walking: false }))
     }
     const stop = () => {
       held.clear()
-      setCat(c => ({ ...c, hop: 0 }))
+      setCat(c => ({ ...c, walking: false }))
     }
+
+    // Idle life: blink every few seconds, and now and then flick the tail.
+    let idleTimer = 0
+    const idle = () => {
+      const action = Math.random() < 0.7 ? 'blink' : 'flick'
+      setCat(c => ({ ...c, idle: action }))
+      idleTimer = window.setTimeout(() => {
+        setCat(c => ({ ...c, idle: 'sit' }))
+        idleTimer = window.setTimeout(idle, 2200 + Math.random() * 2800)
+      }, action === 'blink' ? 160 : 420)
+    }
+    idleTimer = window.setTimeout(idle, 2500)
 
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', stop)
     return () => {
       cancelAnimationFrame(frame)
+      clearTimeout(idleTimer)
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
       window.removeEventListener('blur', stop)
     }
   }, [])
 
-  return <g transform={`translate(${cat.x} ${catY - cat.hop})`}>
-    <g transform={cat.facing < 0 ? `translate(${catWidth} 0) scale(-1 1)` : undefined}>{catRects}</g>
+  const pixels = cat.walking ? walking[cat.frame] : cat.idle === 'blink' ? blinking : cat.idle === 'flick' ? flicking : sitting
+  const rects = cat.walking ? sprites.walk[cat.frame] : sprites[cat.idle]
+  const width = pixels[0].length
+  const left = cat.x + Math.round((13 - width) / 2)
+  const top = ground - pixels.length
+
+  return <g transform={`translate(${left} ${top})`}>
+    <g transform={cat.facing < 0 ? `translate(${width} 0) scale(-1 1)` : undefined}>{rects}</g>
   </g>
 }
 
@@ -149,7 +228,7 @@ export function Garden() {
       <path d="M102 76h2v11h-2zM108 67h2v8h-2zM104 92h2v5h-2z" fill="#d28b94" />
       {blossomTiles}
       <Cat />
-      <text x="91.5" y="122.5" textAnchor="middle" fontSize="4.2" className="font-pixel [@media(hover:none)]:hidden" fill="#693352" opacity=".85">A / D  or  ← →  to walk the cat</text>
+      <text x="91.5" y="122.5" textAnchor="middle" fontSize="4.2" className="font-pixel [@media(hover:none)]:hidden" fill="#693352" opacity=".85">← →  to walk the cat</text>
       {petalSpots.map(([x, y], i) => <g key={i} className="motion-safe:animate-[petal-drift_5s_ease-in-out_infinite]" style={{ animationDelay: `${i * -.64}s` }}><path d={`M${x} ${y}h3v1h-1v1h-2v-1h-1v-1z`} fill={i % 3 === 0 ? '#a94373' : '#e47ea9'} /><path d={`M${x} ${y}h2v1h-2z`} fill="#ffd2e1" /></g>)}
     </svg>
   </div>
