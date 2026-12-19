@@ -60,7 +60,6 @@ export const quests: readonly Quest[] = [
       'Shipped monetization initiatives with cross-functional teams in the Growth Revenue pod, growing revenue and customer acquisition.',
       'Built a React and TypeScript paywall for automatic video subtitles that earned $60,000 in its first quarter.',
       'Built a feature that stops churned users from selling their courses, raising paid-plan reactivations by 12%.',
-      'Helped revamp pricing and packaging across teams, clearing tech debt so future plan models can scale.',
     ],
     skills: ['React', 'TypeScript'],
   },
