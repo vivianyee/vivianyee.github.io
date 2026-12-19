@@ -36,7 +36,7 @@ type Quest = {
 
 export const quests: readonly Quest[] = [
   {
-    role: 'Software Engineer',
+    role: 'Software Engineer II',
     company: 'Bubble',
     time: 'Jul 2025 – Present',
     type: 'CURRENT QUEST',

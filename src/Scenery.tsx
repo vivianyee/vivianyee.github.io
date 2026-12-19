@@ -19,11 +19,34 @@ const blossomTiles = Array.from({ length: 64 }, (_, y) => Array.from({ length: 1
   return <rect key={`${x}:${y}`} x={x} y={y} width="1" height="1" fill={palette[Math.min(7, Math.max(0, Math.floor((light - .16) * 9.7)))]} />
 })).flat()
 
-const petalSpots = [[26, 43], [43, 63], [52, 76], [74, 66], [77, 88], [130, 69], [151, 66], [160, 81], [170, 53], [30, 83], [102, 68], [146, 90], [17, 62], [164, 33], [60, 92]]
+const petalSpots = [[26, 43], [43, 63], [52, 76], [74, 66], [77, 88], [130, 69], [151, 66], [160, 81], [170, 53], [30, 83], [102, 68], [146, 90], [17, 62], [164, 33], [71, 99]]
+
+// A small cream cat sitting under the tree, drawn one pixel per character.
+const catPixels = [
+  '.o.....o.....',
+  '.oo...oo.....',
+  '.opooopo.....',
+  'owwwwwwwo....',
+  'owewwwewo....',
+  'owwpnpwwo....',
+  'owswwwswo....',
+  '.oowwwoo..oo.',
+  '.owwwwwo..owo',
+  'owwwwwwwo..wo',
+  'owswwwswo.owo',
+  'owswwwswwwwo.',
+  'owwowwowwoo..',
+  '.oo.ooo.oo...',
+]
+const catColors: Record<string, string> = { o: '#5a2c48', w: '#fff4ea', s: '#f6d2dc', p: '#f39ab8', n: '#d9578a', e: '#3b1f33' }
+
+function Cat({ x = 55, y = 90 }: { x?: number; y?: number }) {
+  return <g>{catPixels.flatMap((row, dy) => [...row].map((c, dx) => c === '.' ? null : <rect key={`${dx}:${dy}`} x={x + dx} y={y + dy} width="1" height="1" fill={catColors[c]} />))}</g>
+}
 
 export function Garden() {
   return <div className="pointer-events-none absolute inset-x-0 top-[7%] h-[41%] md:inset-y-0 md:right-auto md:left-0 md:h-full md:w-1/2 max-[767px]:[@media(max-height:640px)]:top-[4%] max-[767px]:[@media(max-height:640px)]:h-[34%]">
-    <svg viewBox="8 0 170 124" role="img" aria-label="Pixel art of a cherry blossom tree on a grassy island, with a tiny adventurer underneath" className="block size-full" shapeRendering="crispEdges">
+    <svg viewBox="8 0 170 124" role="img" aria-label="Pixel art of a cherry blossom tree on a grassy island, with a small cat sitting underneath" className="block size-full" shapeRendering="crispEdges">
       <defs>
         <clipPath id="meadow"><path d="M42 93H52V89h17v-3h40v1h17v3h15v4h10v5h8v10h-9v5h-16v3H53v-3H35v-5H24V99h9v-3h9z" /></clipPath>
       </defs>
@@ -52,11 +75,7 @@ export function Garden() {
       <path d="M99 91h3V64h-3v-7h-5v-6h-5v-4h5v3h6v6h5v12h-1v20h-1v7h-4v3h-6v-2h4v-3h2zM107 87V70h4v-6h4v-5h5v-4h4v-4h4v2h-2v5h-5v5h-5v6h-4v20h2v6h4v2h-6v-4h-4v-6z" fill="#a96779" />
       <path d="M102 76h2v11h-2zM108 67h2v8h-2zM104 92h2v5h-2z" fill="#d28b94" />
       {blossomTiles}
-      <g fill="#763b63">
-        <path d="M58 91h7v2h2v8h-3v3h-2v-3h-2v3h-2v-3h-2v-7h2z" />
-        <path d="M54 95h3v5h-3zM66 97h3v3h-3z" />
-      </g>
-      <path d="M57 91h7v3h2v3H56v-3h1z" fill="#a7527e" /><path d="M58 94h6v4h-6z" fill="#ffd5bd" /><path d="M61 95h1v1h-1zM64 95h1v1h-1z" fill="#583049" /><path d="M58 98h7v3h-7z" fill="#df799f" /><path d="M55 97h3v3h-3z" fill="#f6a9c4" />
+      <Cat />
       {petalSpots.map(([x, y], i) => <g key={i} className="motion-safe:animate-[petal-drift_5s_ease-in-out_infinite]" style={{ animationDelay: `${i * -.64}s` }}><path d={`M${x} ${y}h3v1h-1v1h-2v-1h-1v-1z`} fill={i % 3 === 0 ? '#a94373' : '#e47ea9'} /><path d={`M${x} ${y}h2v1h-2z`} fill="#ffd2e1" /></g>)}
     </svg>
   </div>
