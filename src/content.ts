@@ -97,7 +97,7 @@ export const projects: readonly Project[] = [
     tools: 'Next.js · React · Node.js · PostgreSQL · Prisma',
   },
   {
-    title: 'VMY-SWE',
+    title: 'VY-SWE',
     icon: 'flower',
     text: 'This portfolio: a pixel-art start menu with a cherry blossom tree drawn entirely in SVG, keyboard navigation and a petal to collect.',
     tools: 'React · TypeScript · Tailwind CSS · Vite',

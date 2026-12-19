@@ -46,6 +46,8 @@ export default function App() {
     else panelHeading.current?.focus({ preventScroll: true })
   }, [view, selected])
 
+  const count = view === 'quests' ? quests.length : view === 'projects' ? projects.length : 1
+
   const navigate = useCallback((next: View) => {
     if (next === view) return
     focusAfterNavigation.current = true
@@ -57,11 +59,20 @@ export default function App() {
   useEffect(() => {
     const handleKeys = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      if (event.key === 'Escape' && view !== 'home') {
-        event.preventDefault()
-        navigate('home')
+      if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
+      if (view !== 'home') {
+        if (event.key === 'Escape' || event.key === 'Backspace') {
+          event.preventDefault()
+          navigate('home')
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault()
+          if (event.repeat) return
+          const step = event.key === 'ArrowRight' ? 1 : -1
+          setPage(n => Math.min(count - 1, Math.max(0, n + step)))
+        }
+        return
       }
-      if (view !== 'home' || !['ArrowUp', 'ArrowDown'].includes(event.key)) return
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return
       event.preventDefault()
       const step = event.key === 'ArrowDown' ? 1 : -1
       const index = menuItems.current.indexOf(document.activeElement as HTMLButtonElement)
@@ -70,24 +81,24 @@ export default function App() {
     }
     window.addEventListener('keydown', handleKeys)
     return () => window.removeEventListener('keydown', handleKeys)
-  }, [navigate, selected, view])
+  }, [count, navigate, selected, view])
 
   const active = tabs.find(tab => tab.id === view)
   const quest = quests[page] ?? quests[0]
   const project = projects[page] ?? projects[0]
-  const count = view === 'quests' ? quests.length : view === 'projects' ? projects.length : 1
 
   return <main className="relative isolate grid h-dvh grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[linear-gradient(150deg,#d997be_0%,#f4bad4_34%,#fce4e6_72%,#f6cedd_100%)] px-6 py-3 sm:px-10 md:py-5">
     <Backdrop />
-    <Garden />
+    <Garden catControls={view === 'home'} />
     <div aria-hidden="true" className="pointer-events-none absolute inset-2 border border-[#97567e]/55 sm:inset-3">
       {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map(position => <span key={position} className={`absolute size-3 border-[#843963] ${position}`} />)}
     </div>
     <div className="relative grid min-h-0 md:grid-cols-2">
       <div className={`flex min-h-0 min-w-0 items-end justify-center px-1 md:col-start-2 md:items-center md:px-4 lg:px-8 ${view === 'home' ? 'max-md:pt-[clamp(0px,calc(100dvh-540px),12rem)]' : 'max-md:pt-[clamp(0px,calc(100dvh-660px),8rem)]'}`}>
-        <div className="w-full max-w-[540px] min-h-0 max-h-full overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none]">
+        <div className="flex w-full max-w-[540px] min-h-0 max-h-full flex-col">
+        <div className="min-h-0 max-h-full overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none]">
         {view === 'home' ? <section aria-labelledby="game-title">
-          <h1 id="game-title" className="font-pixel text-[clamp(3rem,10vw,5.7rem)] leading-[.92] font-bold tracking-[-.065em] text-[#522344] [text-shadow:3px_3px_0_#fce2ed,5px_5px_0_#cf7ca6] md:text-[clamp(3.65rem,7.1vw,7.2rem)]">VMY<span className="text-[#a02b61]">-SWE</span></h1>
+          <h1 id="game-title" className="font-pixel text-[clamp(3rem,10vw,5.7rem)] leading-[.92] font-bold tracking-[-.065em] text-[#522344] [text-shadow:3px_3px_0_#fce2ed,5px_5px_0_#cf7ca6] md:text-[clamp(3.65rem,7.1vw,7.2rem)]">VY<span className="text-[#a02b61]">-SWE</span></h1>
           <p className="mt-2 text-sm text-[#633d58] md:mt-4 md:text-base [@media(max-height:520px)]:mt-1"><strong className="text-[#522344]">{profile.name}</strong> <span aria-hidden="true">/</span> {profile.tagline}</p>
           <nav aria-label="Start menu" className="mt-4 grid gap-2 border-2 border-[#8f4b75] bg-[#fff2f6] p-2 shadow-[4px_4px_0_#b36b94] md:mt-7 md:p-3 [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:gap-1 [@media(max-height:520px)]:p-1.5">
             <div className="px-1 py-0.5 font-pixel text-sm tracking-wider text-[#7e2c57]">✦ MAIN MENU</div>
@@ -136,6 +147,8 @@ export default function App() {
           </div>
           {count > 1 && <div className="mt-3 flex items-center justify-between gap-2 font-pixel text-base text-[#7e2c57]"><button className={keyClass} onClick={() => setPage(n => Math.max(0, n - 1))} disabled={page === 0}>← Prev</button><span aria-live="polite">{page + 1} / {count}</span><button className={keyClass} onClick={() => setPage(n => Math.min(count - 1, n + 1))} disabled={page === count - 1}>Next →</button></div>}
         </section>}
+        </div>
+        {view !== 'home' && <p className="mt-1.5 hidden shrink-0 px-1.5 items-center gap-2 font-pixel text-sm text-[#693352] md:flex [@media(max-height:520px)]:hidden">{count > 1 && <><span className="border border-[#be80a2] bg-[#fff1f6] px-1.5">← →</span> Browse</>}<span className={`${count > 1 ? 'ml-2 ' : ''}border border-[#be80a2] bg-[#fff1f6] px-1.5`}>Backspace</span> Back</p>}
         </div>
       </div>
     </div>
