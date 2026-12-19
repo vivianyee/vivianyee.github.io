@@ -9,14 +9,15 @@ export const profile = {
     degree: 'B.S. in Computer Science and Applied Mathematics & Statistics',
     school: 'Stony Brook University',
   },
-  about:
-    'I’m a software engineer in New York who likes building software that makes someone’s day a bit easier. I’m currently at Bubble, improving how its AI agent builds native mobile apps. Before that I worked across React, Angular and TypeScript on revenue features, partner portals and the testing and CI pipelines that keep them shipping.',
-  hobbies:
-    'Away from the keyboard, I’m usually playing a cozy game, looking for the first spring blooms, or trying to keep another houseplant alive.',
+  about: [
+    'I’m a software engineer based in New York who likes building software that makes someone’s day a bit easier. I’m currently at Bubble, improving how its AI agent builds native mobile apps. Before that I worked across React, Angular and TypeScript on revenue features, partner portals and the testing and CI pipelines that keep them shipping.',
+    'The work I enjoy most sits where product and engineering meet: features people notice, like a paywall that pays for itself or an app that opens seconds faster, and the quieter fixes behind them, like steadier tests and tools that save other engineers time.',
+    'Away from work, I’m usually playing some casual video games, taking long walks across parks, or trying to keep another houseplant alive.\u00a0🪴',
+  ],
   favorites: [
-    { icon: 'game', text: 'Cozy and co-op games' },
-    { icon: 'flower', text: 'Cherry blossom walks' },
-    { icon: 'code', text: 'Small creative coding projects' },
+    { icon: 'game', text: 'Casual video games' },
+    { icon: 'flower', text: 'Long walks through the park' },
+    { icon: 'heart', text: 'Keeping houseplants alive' },
   ] as { icon: IconName; text: string }[],
   skills: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'CircleCI', 'AWS'],
   links: [

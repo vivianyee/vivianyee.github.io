@@ -129,8 +129,7 @@ export default function App() {
             </article>}
             {view === 'about' && <article>
               <h2 className="font-pixel text-3xl leading-none font-bold">Hi, I’m {profile.name}.</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{profile.about}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{profile.hobbies}</p>
+              {profile.about.map(text => <p key={text} className="mt-2 text-sm leading-relaxed text-muted">{text}</p>)}
               <h3 className="mt-3 font-pixel text-xl text-berry">Favorite Side Quests</h3>
               <ul className="grid gap-1 text-sm text-muted">{profile.favorites.map(item => <li key={item.text} className="flex items-center gap-2"><Icon name={item.icon} size={14} /> {item.text}</li>)}</ul>
               <h3 className="mt-3 font-pixel text-xl text-berry">Skill Tree</h3>
