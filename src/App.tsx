@@ -46,6 +46,8 @@ export default function App() {
     else panelHeading.current?.focus({ preventScroll: true })
   }, [view, selected])
 
+  const count = view === 'quests' ? quests.length : view === 'projects' ? projects.length : 1
+
   const navigate = useCallback((next: View) => {
     if (next === view) return
     focusAfterNavigation.current = true
@@ -57,11 +59,20 @@ export default function App() {
   useEffect(() => {
     const handleKeys = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      if (event.key === 'Escape' && view !== 'home') {
-        event.preventDefault()
-        navigate('home')
+      if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
+      if (view !== 'home') {
+        if (event.key === 'Escape' || event.key === 'Backspace') {
+          event.preventDefault()
+          navigate('home')
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault()
+          if (event.repeat) return
+          const step = event.key === 'ArrowRight' ? 1 : -1
+          setPage(n => Math.min(count - 1, Math.max(0, n + step)))
+        }
+        return
       }
-      if (view !== 'home' || !['ArrowUp', 'ArrowDown'].includes(event.key)) return
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return
       event.preventDefault()
       const step = event.key === 'ArrowDown' ? 1 : -1
       const index = menuItems.current.indexOf(document.activeElement as HTMLButtonElement)
@@ -70,16 +81,15 @@ export default function App() {
     }
     window.addEventListener('keydown', handleKeys)
     return () => window.removeEventListener('keydown', handleKeys)
-  }, [navigate, selected, view])
+  }, [count, navigate, selected, view])
 
   const active = tabs.find(tab => tab.id === view)
   const quest = quests[page] ?? quests[0]
   const project = projects[page] ?? projects[0]
-  const count = view === 'quests' ? quests.length : view === 'projects' ? projects.length : 1
 
   return <main className="relative isolate grid h-dvh grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[linear-gradient(150deg,#d997be_0%,#f4bad4_34%,#fce4e6_72%,#f6cedd_100%)] px-6 py-3 sm:px-10 md:py-5">
     <Backdrop />
-    <Garden />
+    <Garden catControls={view === 'home'} />
     <div aria-hidden="true" className="pointer-events-none absolute inset-2 border border-[#97567e]/55 sm:inset-3">
       {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map(position => <span key={position} className={`absolute size-3 border-[#843963] ${position}`} />)}
     </div>
@@ -135,6 +145,7 @@ export default function App() {
             </article>}
           </div>
           {count > 1 && <div className="mt-3 flex items-center justify-between gap-2 font-pixel text-base text-[#7e2c57]"><button className={keyClass} onClick={() => setPage(n => Math.max(0, n - 1))} disabled={page === 0}>← Prev</button><span aria-live="polite">{page + 1} / {count}</span><button className={keyClass} onClick={() => setPage(n => Math.min(count - 1, n + 1))} disabled={page === count - 1}>Next →</button></div>}
+          <p className="mt-3 hidden items-center gap-2 font-pixel text-sm text-[#693352] md:flex [@media(max-height:520px)]:hidden">{count > 1 && <><span className="border border-[#be80a2] bg-[#fff1f6] px-1.5">← →</span> Browse</>}<span className={`${count > 1 ? 'ml-2 ' : ''}border border-[#be80a2] bg-[#fff1f6] px-1.5`}>Backspace</span> Back</p>
         </section>}
         </div>
       </div>

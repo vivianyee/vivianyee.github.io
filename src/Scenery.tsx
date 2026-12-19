@@ -1,6 +1,6 @@
 // Pixel-art cherry blossom tree and sky backdrop, drawn entirely in SVG.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const noise = (x: number, y: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
@@ -114,8 +114,11 @@ function keyDirection(event: KeyboardEvent) {
 type CatState = { x: number; facing: number; walking: boolean; frame: number; idle: 'sit' | 'blink' | 'flick' }
 
 // Hold the left/right arrow keys to walk the cat along the meadow.
-function Cat() {
+// Only on the main menu: inside a screen the arrows browse its pages instead.
+function Cat({ controllable }: { controllable: boolean }) {
   const [cat, setCat] = useState<CatState>({ x: 55, facing: 1, walking: false, frame: 0, idle: 'sit' })
+  const enabled = useRef(controllable)
+  useEffect(() => { enabled.current = controllable }, [controllable])
 
   useEffect(() => {
     const held = new Set<number>()
@@ -127,6 +130,7 @@ function Cat() {
     const tick = (time: number) => {
       const dt = Math.min(0.05, (time - last) / 1000)
       last = time
+      if (!enabled.current) held.clear()
       const dir = (held.has(1) ? 1 : 0) - (held.has(-1) ? 1 : 0)
       if (dir) {
         const next = Math.min(catMaxX, Math.max(catMinX, x + dir * catSpeed * dt))
@@ -140,7 +144,7 @@ function Cat() {
     }
 
     const down = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return
+      if (!enabled.current || event.altKey || event.ctrlKey || event.metaKey) return
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
       const dir = keyDirection(event)
       if (!dir) return
@@ -196,7 +200,7 @@ function Cat() {
   </g>
 }
 
-export function Garden() {
+export function Garden({ catControls }: { catControls: boolean }) {
   return <div className="pointer-events-none absolute inset-x-0 top-[7%] h-[41%] md:inset-y-0 md:right-auto md:left-0 md:h-full md:w-1/2 max-[767px]:[@media(max-height:700px)]:top-[4%] max-[767px]:[@media(max-height:700px)]:h-[34%]">
     <svg viewBox="8 0 170 124" role="img" aria-label="Pixel art of a cherry blossom tree on a grassy island, with a small cat sitting underneath" className="block size-full" shapeRendering="crispEdges">
       <defs>
@@ -227,8 +231,8 @@ export function Garden() {
       <path d="M99 91h3V64h-3v-7h-5v-6h-5v-4h5v3h6v6h5v12h-1v20h-1v7h-4v3h-6v-2h4v-3h2zM107 87V70h4v-6h4v-5h5v-4h4v-4h4v2h-2v5h-5v5h-5v6h-4v20h2v6h4v2h-6v-4h-4v-6z" fill="#a96779" />
       <path d="M102 76h2v11h-2zM108 67h2v8h-2zM104 92h2v5h-2z" fill="#d28b94" />
       {blossomTiles}
-      <Cat />
-      <text x="91.5" y="122.5" textAnchor="middle" fontSize="4.2" className="font-pixel [@media(hover:none)]:hidden" fill="#693352" opacity=".85">← →  to walk the cat</text>
+      <Cat controllable={catControls} />
+      {catControls && <text x="91.5" y="122.5" textAnchor="middle" fontSize="4.2" className="font-pixel [@media(hover:none)]:hidden" fill="#693352" opacity=".85">← →  to walk the cat</text>}
       {petalSpots.map(([x, y], i) => <g key={i} className="motion-safe:animate-[petal-drift_5s_ease-in-out_infinite]" style={{ animationDelay: `${i * -.64}s` }}><path d={`M${x} ${y}h3v1h-1v1h-2v-1h-1v-1z`} fill={i % 3 === 0 ? '#a94373' : '#e47ea9'} /><path d={`M${x} ${y}h2v1h-2z`} fill="#ffd2e1" /></g>)}
     </svg>
   </div>
