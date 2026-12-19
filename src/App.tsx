@@ -21,7 +21,6 @@ export default function App() {
   const [view, setView] = useState<View>(viewFromHash)
   const [page, setPage] = useState(0)
   const [selected, setSelected] = useState(0)
-  const [petals, setPetals] = useState(0)
   const menuItems = useRef<(HTMLButtonElement | null)[]>([])
   const panelHeading = useRef<HTMLHeadingElement>(null)
   const focusAfterNavigation = useRef(false)
@@ -62,16 +61,10 @@ export default function App() {
         event.preventDefault()
         navigate('home')
       }
-      if (view !== 'home' || !['ArrowUp', 'ArrowDown'].includes(event.key)) return
-      event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      const index = menuItems.current.indexOf(document.activeElement as HTMLButtonElement)
-      const next = index < 0 ? selected : (index + step + tabs.length) % tabs.length
-      menuItems.current[next]?.focus()
     }
     window.addEventListener('keydown', handleKeys)
     return () => window.removeEventListener('keydown', handleKeys)
-  }, [navigate, selected, view])
+  }, [navigate, view])
 
   const active = tabs.find(tab => tab.id === view)
   const quest = quests[page] ?? quests[0]
@@ -96,12 +89,11 @@ export default function App() {
           <h1 id="game-title" className="font-pixel text-[clamp(3rem,10vw,5.7rem)] leading-[.92] font-bold tracking-[-.065em] text-[#522344] [text-shadow:3px_3px_0_#fce2ed,5px_5px_0_#cf7ca6] md:text-[clamp(3.65rem,7.1vw,7.2rem)]">SWE<span className="text-[#a02b61]">-VMY</span></h1>
           <p className="mt-2 text-sm text-[#633d58] md:mt-4 md:text-base [@media(max-height:520px)]:mt-1"><strong className="text-[#522344]">{profile.name}</strong> <span aria-hidden="true">/</span> {profile.tagline}</p>
           <nav aria-label="Start menu" className="mt-4 grid gap-2 border-2 border-[#8f4b75] bg-[#fff2f6] p-2 shadow-[4px_4px_0_#b36b94] md:mt-7 md:p-3 [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:gap-1 [@media(max-height:520px)]:p-1.5">
-            <div className="flex items-center justify-between px-1 py-0.5 font-pixel text-sm tracking-wider text-[#7e2c57]"><span>✦ MAIN MENU</span><span>SELECT A QUEST</span></div>
+            <div className="px-1 py-0.5 font-pixel text-sm tracking-wider text-[#7e2c57]">✦ MAIN MENU</div>
             {tabs.map((tab, index) => <button key={tab.id} ref={element => { menuItems.current[index] = element }} onFocus={() => setSelected(index)} onMouseEnter={() => setSelected(index)} onClick={() => { setSelected(index); navigate(tab.id) }} className={`grid min-h-11 w-full grid-cols-[18px_1fr_auto] items-center gap-2 border px-2.5 text-left transition-colors focus-visible:outline-[#522344] md:min-h-14 md:gap-3 md:px-3 [@media(max-height:520px)]:min-h-11 ${selected === index ? 'border-[#71234c] bg-[#9c2e61] text-white shadow-[2px_2px_0_#71234c]' : 'border-[#ebc0d5] bg-[#fff9fa] text-[#693352]'}`}>
               <Icon name={selected === index ? 'arrow' : tab.icon} size={15} /><span className="font-pixel text-xl leading-none font-bold md:text-2xl">{tab.action}</span><span className="text-right text-sm max-[355px]:hidden">{tab.hint}</span>
             </button>)}
           </nav>
-          <p className="mt-3 hidden items-center gap-2 font-pixel text-sm text-[#693352] md:flex [@media(max-height:520px)]:hidden"><span className="border border-[#be80a2] bg-[#fff1f6] px-1.5">↑ ↓</span> Move <span className="ml-2 border border-[#be80a2] bg-[#fff1f6] px-1.5">Enter</span> Select</p>
         </section> : <section aria-labelledby="screen-title" className="border-2 border-[#8f4b75] bg-[#fff5f8] p-3 shadow-[4px_4px_0_#b36b94] sm:p-5 [@media(max-height:520px)]:p-2">
           <div className="flex flex-wrap items-center justify-between gap-1 border-b border-[#e7b7ce] pb-2">
             <button onClick={() => navigate('home')} className={`${keyClass} gap-1.5 !flex`}>← Main Menu</button>
@@ -143,8 +135,7 @@ export default function App() {
       </div>
     </div>
     <footer className="relative mt-2 flex items-center justify-between gap-2 font-pixel text-sm text-[#693352] sm:text-base">
-      <span aria-live="polite">{petals === 5 ? '✦ Blossom Collector unlocked!' : <>✦ <span className="font-sans">©</span> {new Date().getFullYear()} {profile.name}</>}</span>
-      <button onClick={() => setPetals(n => n === 5 ? 0 : n + 1)} className="flex min-h-11 shrink-0 items-center gap-2 border border-[#b97c9e] bg-[#fff2f7] px-3 text-[#783657] transition-colors hover:bg-[#f9d7e6]"><Icon name="flower" size={15} /><span>{petals === 5 ? 'Reset petals' : 'Collect petal'}</span><span aria-live="polite">{petals}/5</span></button>
+      <span className="flex min-h-11 items-center">✦&nbsp;<span className="font-sans">©</span>&nbsp;{new Date().getFullYear()} {profile.name}</span>
     </footer>
   </main>
 }
