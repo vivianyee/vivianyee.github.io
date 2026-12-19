@@ -34,7 +34,7 @@ type Quest = {
   type: string
   icon: IconName
   colors: string
-  details: string
+  details: readonly string[]
   skills: readonly string[]
 }
 
@@ -46,8 +46,11 @@ export const quests: readonly Quest[] = [
     type: 'CURRENT QUEST',
     icon: 'sword',
     colors: 'bg-[#f9dce9] text-[#a92e63] border-[#ecc0d4]',
-    details:
-      'Shaping how the Bubble AI agent generates native mobile apps: running spikes that settle open questions about converting web apps to mobile, building the AI service’s prompts and LangChain stack, and defining how its output is measured with Braintrust evals. On mobile performance, added safety limits on builder content, cut cold starts by over 4 seconds, fixed the largest iOS hang clusters and resolved Android out-of-memory crashes affecting 220 users a month. Also cut 2.5 minutes from the test suite by tracking pipeline timings in Honeycomb and reducing flaky behavioral tests, and improve developer experience with skills that streamline other engineers’ work and Claude Tag in channels, which opens PRs as soon as bug reports come in.',
+    details: [
+      'Shape how the Bubble AI agent builds native mobile apps, from prompts and LangChain to Braintrust evals.',
+      'Cut mobile cold starts by over 4 seconds and fixed the top iOS hangs and Android memory crashes affecting 220 users a month.',
+      'Cut 2.5 minutes from the test suite by fixing flaky tests, and set up Claude Tag to turn bug reports into PRs.',
+    ],
     skills: ['LangChain', 'Braintrust', 'iOS', 'Android', 'Honeycomb'],
   },
   {
@@ -57,8 +60,11 @@ export const quests: readonly Quest[] = [
     type: 'COMPLETED',
     icon: 'cube',
     colors: 'bg-[#f0e3f7] text-[#79508f] border-[#e4cde9]',
-    details:
-      'Worked in the Growth Revenue pod on monetization. Built a React and TypeScript paywall for automatic video subtitles that brought in $60,000 in its first quarter, and a feature that stops churned users from selling their courses, which raised paid-plan reactivations by 12%. Also helped rebuild pricing and packaging infrastructure and move legacy code into a new Angular and React micro-frontend.',
+    details: [
+      'Built a React and TypeScript paywall for automatic subtitles that earned $60,000 in its first quarter.',
+      'Stopped churned users from selling their courses, raising paid-plan reactivations by 12%.',
+      'Helped rebuild pricing and packaging, and moved legacy code into an Angular and React micro-frontend.',
+    ],
     skills: ['React', 'TypeScript', 'Angular'],
   },
   {
@@ -68,8 +74,11 @@ export const quests: readonly Quest[] = [
     type: 'COMPLETED',
     icon: 'code',
     colors: 'bg-[#f7e9dc] text-[#875239] border-[#ecd5c2]',
-    details:
-      'Built three Angular web components for the partner portal homepage, showing loans, account executives and company announcements. Covered them with Jasmine unit tests and Cypress end-to-end tests, and added Angular builds to a CircleCI pipeline. Also developed a WordPress-backed microsite used by thousands of people daily and helped grow RocketProTPO’s monthly traffic by 68,000 visitors.',
+    details: [
+      'Built three Angular web components for the partner portal homepage.',
+      'Added Jasmine and Cypress tests and ran Angular builds through CircleCI.',
+      'Helped grow the RocketProTPO WordPress site by 68,000 monthly visitors.',
+    ],
     skills: ['Angular', 'TypeScript', 'Cypress', 'CircleCI', 'WordPress'],
   },
 ]

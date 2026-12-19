@@ -116,7 +116,7 @@ export default function App() {
               </div>
               <h2 className="mt-2 font-pixel text-2xl leading-none font-bold sm:text-3xl">{quest.role}</h2>
               <p className="mt-1 text-sm font-semibold text-berry">{quest.company} <span className="font-normal text-muted">· {quest.time}</span></p>
-              <p className="mt-2 text-sm leading-snug text-muted">{quest.details}</p>
+              <ul className="mt-2 grid gap-1.5 text-sm leading-snug text-muted">{quest.details.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true" className="mt-[.45em] size-1.5 shrink-0 bg-berry" />{item}</li>)}</ul>
               <ul aria-label="Tools and skills" className="mt-2 flex flex-wrap gap-1.5">{quest.skills.map(skill => <li key={skill} className="border border-line bg-[#fff1f6] px-2 py-0.5 text-sm text-[#873557]">{skill}</li>)}</ul>
             </article>}
             {view === 'projects' && <article>
