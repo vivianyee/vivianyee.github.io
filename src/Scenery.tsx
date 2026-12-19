@@ -1,5 +1,7 @@
 // Pixel-art cherry blossom tree and sky backdrop, drawn entirely in SVG.
 
+import { useEffect, useState } from 'react'
+
 const noise = (x: number, y: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
   return n - Math.floor(n)
@@ -40,8 +42,79 @@ const catPixels = [
 ]
 const catColors: Record<string, string> = { o: '#5a2c48', w: '#fff4ea', s: '#f6d2dc', p: '#f39ab8', n: '#d9578a', e: '#3b1f33' }
 
-function Cat({ x = 55, y = 90 }: { x?: number; y?: number }) {
-  return <g>{catPixels.flatMap((row, dy) => [...row].map((c, dx) => c === '.' ? null : <rect key={`${dx}:${dy}`} x={x + dx} y={y + dy} width="1" height="1" fill={catColors[c]} />))}</g>
+const catRects = catPixels.flatMap((row, dy) => [...row].map((c, dx) => c === '.' ? null : <rect key={`${dx}:${dy}`} x={dx} y={dy} width="1" height="1" fill={catColors[c]} />))
+const catWidth = catPixels[0].length
+const catY = 90
+const catMinX = 28
+const catMaxX = 143
+const catSpeed = 30 // scene pixels per second
+
+function keyDirection(event: KeyboardEvent) {
+  const key = event.key.toLowerCase()
+  if (key === 'arrowleft' || key === 'a') return -1
+  if (key === 'arrowright' || key === 'd') return 1
+  return 0
+}
+
+// Hold A/D or the left/right arrow keys to walk the cat along the meadow.
+function Cat() {
+  const [cat, setCat] = useState({ x: 55, facing: 1, hop: 0 })
+
+  useEffect(() => {
+    const held = new Set<number>()
+    let x = 55
+    let walked = 0
+    let frame = 0
+    let last = 0
+
+    const tick = (time: number) => {
+      const dt = Math.min(0.05, (time - last) / 1000)
+      last = time
+      const dir = (held.has(1) ? 1 : 0) - (held.has(-1) ? 1 : 0)
+      if (dir) {
+        x = Math.min(catMaxX, Math.max(catMinX, x + dir * catSpeed * dt))
+        walked += dt
+        setCat({ x: Math.round(x), facing: dir, hop: Math.floor(walked * 8) % 2 })
+      }
+      frame = held.size ? requestAnimationFrame(tick) : 0
+    }
+
+    const down = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
+      const dir = keyDirection(event)
+      if (!dir) return
+      held.add(dir)
+      if (!frame) {
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
+    }
+    const up = (event: KeyboardEvent) => {
+      const dir = keyDirection(event)
+      if (!dir) return
+      held.delete(dir)
+      if (!held.size) setCat(c => ({ ...c, hop: 0 }))
+    }
+    const stop = () => {
+      held.clear()
+      setCat(c => ({ ...c, hop: 0 }))
+    }
+
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    window.addEventListener('blur', stop)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('keydown', down)
+      window.removeEventListener('keyup', up)
+      window.removeEventListener('blur', stop)
+    }
+  }, [])
+
+  return <g transform={`translate(${cat.x} ${catY - cat.hop})`}>
+    <g transform={cat.facing < 0 ? `translate(${catWidth} 0) scale(-1 1)` : undefined}>{catRects}</g>
+  </g>
 }
 
 export function Garden() {
