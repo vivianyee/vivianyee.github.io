@@ -3,7 +3,7 @@ import type { IconName } from './Icon'
 
 export const profile = {
   name: 'Vivian Yee',
-  tagline: 'Software Engineer & Cozy Gamer',
+  tagline: 'Software Engineer',
   location: 'New York, NY',
   education: {
     degree: 'B.S. in Computer Science and Applied Mathematics & Statistics',
@@ -98,7 +98,7 @@ export const projects: readonly Project[] = [
     tools: 'Next.js · React · Node.js · PostgreSQL · Prisma',
   },
   {
-    title: 'SWE-VMY',
+    title: 'VMY-SWE',
     icon: 'flower',
     text: 'This portfolio: a pixel-art start menu with a cherry blossom tree drawn entirely in SVG, keyboard navigation and a petal to collect.',
     tools: 'React · TypeScript · Tailwind CSS · Vite',

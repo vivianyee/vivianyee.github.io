@@ -86,7 +86,7 @@ export default function App() {
         <div className="w-full max-w-[540px] min-h-0 max-h-full overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none]">
         {view === 'home' ? <section aria-labelledby="game-title">
           <div className="mb-1 flex items-center gap-2 font-pixel text-sm tracking-[.16em] text-[#7e2c57] md:mb-2 md:text-base"><Icon name="star" size={13} /> A SOFTWARE ENGINEER’S PORTFOLIO</div>
-          <h1 id="game-title" className="font-pixel text-[clamp(3rem,10vw,5.7rem)] leading-[.92] font-bold tracking-[-.065em] text-[#522344] [text-shadow:3px_3px_0_#fce2ed,5px_5px_0_#cf7ca6] md:text-[clamp(3.65rem,7.1vw,7.2rem)]">SWE<span className="text-[#a02b61]">-VMY</span></h1>
+          <h1 id="game-title" className="font-pixel text-[clamp(3rem,10vw,5.7rem)] leading-[.92] font-bold tracking-[-.065em] text-[#522344] [text-shadow:3px_3px_0_#fce2ed,5px_5px_0_#cf7ca6] md:text-[clamp(3.65rem,7.1vw,7.2rem)]">VMY<span className="text-[#a02b61]">-SWE</span></h1>
           <p className="mt-2 text-sm text-[#633d58] md:mt-4 md:text-base [@media(max-height:520px)]:mt-1"><strong className="text-[#522344]">{profile.name}</strong> <span aria-hidden="true">/</span> {profile.tagline}</p>
           <nav aria-label="Start menu" className="mt-4 grid gap-2 border-2 border-[#8f4b75] bg-[#fff2f6] p-2 shadow-[4px_4px_0_#b36b94] md:mt-7 md:p-3 [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:gap-1 [@media(max-height:520px)]:p-1.5">
             <div className="px-1 py-0.5 font-pixel text-sm tracking-wider text-[#7e2c57]">✦ MAIN MENU</div>
