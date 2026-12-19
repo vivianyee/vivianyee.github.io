@@ -197,7 +197,7 @@ function Cat() {
 }
 
 export function Garden() {
-  return <div className="pointer-events-none absolute inset-x-0 top-[7%] h-[41%] md:inset-y-0 md:right-auto md:left-0 md:h-full md:w-1/2 max-[767px]:[@media(max-height:640px)]:top-[4%] max-[767px]:[@media(max-height:640px)]:h-[34%]">
+  return <div className="pointer-events-none absolute inset-x-0 top-[7%] h-[41%] md:inset-y-0 md:right-auto md:left-0 md:h-full md:w-1/2 max-[767px]:[@media(max-height:700px)]:top-[4%] max-[767px]:[@media(max-height:700px)]:h-[34%]">
     <svg viewBox="8 0 170 124" role="img" aria-label="Pixel art of a cherry blossom tree on a grassy island, with a small cat sitting underneath" className="block size-full" shapeRendering="crispEdges">
       <defs>
         <clipPath id="meadow"><path d="M42 93H52V89h17v-3h40v1h17v3h15v4h10v5h8v10h-9v5h-16v3H53v-3H35v-5H24V99h9v-3h9z" /></clipPath>
