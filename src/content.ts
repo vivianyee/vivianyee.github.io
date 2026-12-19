@@ -14,7 +14,6 @@ export const profile = {
     'The work I enjoy most sits where product and engineering meet: features people notice, like a paywall that pays for itself or an app that opens seconds faster, and the quieter fixes behind them, like steadier tests and tools that save other engineers time.',
     'Away from work, I’m usually playing some casual video games, taking long walks across parks, or trying to keep another houseplant alive.\u00a0🪴',
   ],
-  foods: ['Pho', 'Sushi', 'Hot pot'],
   skills: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'CircleCI', 'AWS'],
   links: [
     { label: 'Resume', href: '/vivian-resume.pdf' },
