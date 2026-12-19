@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-sans: 'DM Sans', sans-serif;
+  --color-paper: #fff8f5;
+  --color-ink: #41243e;
+  --color-muted: #76536e;
+  --color-berry: #a92e63;
+  --color-line: #edd0db;
+}
+
+@keyframes petal-drift {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(5px,8px); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html, body, #root { @apply h-full overflow-hidden; }
+  body { @apply bg-paper font-sans text-ink; }
+  button:not(:disabled) { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
