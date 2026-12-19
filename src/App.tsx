@@ -130,8 +130,8 @@ export default function App() {
             {view === 'about' && <article>
               <h2 className="font-pixel text-3xl leading-none font-bold">Hi, I’m {profile.name}.</h2>
               {profile.about.map(text => <p key={text} className="mt-2 text-sm leading-relaxed text-muted">{text}</p>)}
-              <h3 className="mt-3 font-pixel text-xl text-berry">Favorite Side Quests</h3>
-              <ul className="grid gap-1 text-sm text-muted">{profile.favorites.map(item => <li key={item.text} className="flex items-center gap-2"><Icon name={item.icon} size={14} /> {item.text}</li>)}</ul>
+              <h3 className="mt-3 font-pixel text-xl text-berry">Favorite Foods</h3>
+              <ul className="grid gap-1 text-sm text-muted">{profile.foods.map(food => <li key={food} className="flex items-center gap-2"><Icon name="bowl" size={14} /> {food}</li>)}</ul>
               <h3 className="mt-3 font-pixel text-xl text-berry">Skill Tree</h3>
               <ul aria-label="Skills" className="mt-1 flex flex-wrap gap-1.5">{profile.skills.map(skill => <li key={skill} className="border border-line bg-[#fff1f6] px-2 py-0.5 text-sm text-[#873557]">{skill}</li>)}</ul>
               <h3 className="mt-3 font-pixel text-xl text-berry">Training Grounds</h3>
