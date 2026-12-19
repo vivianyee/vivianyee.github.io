@@ -18,7 +18,7 @@ export const profile = {
     { icon: 'flower', text: 'Cherry blossom walks' },
     { icon: 'code', text: 'Small creative coding projects' },
   ] as { icon: IconName; text: string }[],
-  skills: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Next.js', 'Node.js', 'Ruby', 'PostgreSQL', 'Cypress', 'Jest', 'CircleCI', 'AWS'],
+  skills: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'CircleCI', 'AWS'],
   links: [
     { label: 'Resume', href: '/vivian-resume.pdf' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vivian-yee/' },
